@@ -12,6 +12,9 @@ RUN git clone https://github.com/flipped-aurora/gin-vue-admin.git /src \
     && cd /src \
     && git checkout --detach "${GVA_COMMIT}"
 
+COPY patches/use-local-svg-sprite.patch /tmp/use-local-svg-sprite.patch
+RUN git -C /src apply /tmp/use-local-svg-sprite.patch
+
 WORKDIR /src/web
 
 RUN npm install --no-audit --no-fund \
