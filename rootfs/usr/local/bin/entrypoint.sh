@@ -43,15 +43,15 @@ shutdown() {
 trap shutdown TERM INT
 
 for _ in $(seq 1 60); do
-    if mariadb-admin --protocol=socket --socket="${SOCKET}" -uroot ping >/dev/null 2>&1; then
+    if runuser -u mysql -- mariadb-admin --protocol=socket --socket="${SOCKET}" -uroot ping >/dev/null 2>&1; then
         break
     fi
     sleep 1
 done
 
-mariadb-admin --protocol=socket --socket="${SOCKET}" -uroot ping >/dev/null
+runuser -u mysql -- mariadb-admin --protocol=socket --socket="${SOCKET}" -uroot ping >/dev/null
 
-mariadb --protocol=socket --socket="${SOCKET}" -uroot <<SQL
+runuser -u mysql -- mariadb --protocol=socket --socket="${SOCKET}" -uroot <<SQL
 CREATE DATABASE IF NOT EXISTS gva CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER IF NOT EXISTS 'gva'@'127.0.0.1' IDENTIFIED BY '${GVA_DB_PASSWORD}';
 ALTER USER 'gva'@'127.0.0.1' IDENTIFIED BY '${GVA_DB_PASSWORD}';
@@ -84,7 +84,7 @@ if jq -e '.data.needInit == true' >/dev/null <<<"${CHECK_RESPONSE}"; then
         exit 1
     fi
 
-    mariadb --protocol=socket --socket="${SOCKET}" -uroot gva <<'SQL'
+    runuser -u mysql -- mariadb --protocol=socket --socket="${SOCKET}" -uroot gva <<'SQL'
 UPDATE sys_users
 SET password = '!disabled-seed-account!', enable = 2
 WHERE username = 'a303176530';
