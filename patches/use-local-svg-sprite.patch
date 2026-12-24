@@ -101,6 +101,29 @@ index 40c033f..66432b0 100644
      const iconComponent = createIconComponent(key)
      config.logs.push({
        key: key,
+diff --git a/web/src/main.js b/web/src/main.js
+index e5b5cc2..5855b57 100644
+--- a/web/src/main.js
++++ b/web/src/main.js
+@@ -3,7 +3,6 @@ import 'element-plus/theme-chalk/dark/css-vars.css'
+ import 'uno.css'
+ import { createApp } from 'vue'
+ import ElementPlus from 'element-plus'
+-import { setupVueRootValidator } from 'vite-check-multiple-dom/client';
+ 
+ import 'element-plus/dist/index.css'
+ // 引入gin-vue-admin前端初始化相关内容
+@@ -22,10 +21,6 @@ const app = createApp(App)
+ 
+ app.config.productionTip = false
+ 
+-setupVueRootValidator(app, {
+-    lang: 'zh'
+-  })
+-
+ app
+   .use(run)
+   .use(ElementPlus)
 diff --git a/web/vite.config.js b/web/vite.config.js
 index 3bb3f45..f7ceda6 100644
 --- a/web/vite.config.js
