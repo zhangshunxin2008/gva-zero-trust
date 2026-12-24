@@ -1,5 +1,5 @@
 diff --git a/web/package.json b/web/package.json
-index 025bca9..b85a4f7 100644
+index 025bca9..d783fda 100644
 --- a/web/package.json
 +++ b/web/package.json
 @@ -44,7 +44,6 @@
@@ -10,6 +10,14 @@ index 025bca9..b85a4f7 100644
      "vue": "^3.5.31",
      "vue-cropper": "^1.1.4",
      "vue-echarts": "^7.0.3",
+@@ -76,7 +75,6 @@
+     "globals": "^16.3.0",
+     "sass": "^1.78.0",
+     "vite": "^8.0.10",
+-    "vite-check-multiple-dom": "0.2.1",
+     "vite-plugin-banner": "^0.8.0",
+     "vite-plugin-importer": "^0.2.5",
+     "vite-plugin-vue-devtools": "^8.1.1"
 diff --git a/web/src/core/global.js b/web/src/core/global.js
 index 40c033f..66432b0 100644
 --- a/web/src/core/global.js
@@ -94,22 +102,28 @@ index 40c033f..66432b0 100644
      config.logs.push({
        key: key,
 diff --git a/web/vite.config.js b/web/vite.config.js
-index 3bb3f45..50a3661 100644
+index 3bb3f45..f7ceda6 100644
 --- a/web/vite.config.js
 +++ b/web/vite.config.js
-@@ -5,7 +5,6 @@ import { loadEnv } from 'vite'
+@@ -5,8 +5,6 @@ import { loadEnv } from 'vite'
  import vuePlugin from '@vitejs/plugin-vue'
  import vueDevTools from 'vite-plugin-vue-devtools'
  import VueFilePathPlugin from './vitePlugin/componentName/index.js'
 -import { svgBuilder } from 'vite-auto-import-svg'
- import vueRootValidator from 'vite-check-multiple-dom'
+-import vueRootValidator from 'vite-check-multiple-dom'
  import { AddSecret } from './vitePlugin/secret'
  import UnoCSS from '@unocss/vite'
-@@ -81,7 +80,6 @@ export default ({ mode }) => {
+ 
+@@ -81,11 +79,9 @@ export default ({ mode }) => {
        env.VITE_POSITION === 'open' &&
        vueDevTools({ launchEditor: env.VITE_EDITOR }),
        vuePlugin(),
 -      svgBuilder(['./src/plugin/', './src/assets/icons/'], base, outDir, 'assets', mode),
        [Banner(`\n Build based on gin-vue-admin \n Time : ${timestamp}`)],
        VueFilePathPlugin('./src/pathInfo.json'),
-       UnoCSS(),
+-      UnoCSS(),
+-      vueRootValidator()
++      UnoCSS()
+     ]
+   }
+   return config

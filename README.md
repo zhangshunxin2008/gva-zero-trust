@@ -7,9 +7,11 @@ The Altare public app domain is removed. The origin only accepts traffic that
 reaches it through Cloudflare Tunnel. Cloudflare Access is the first identity
 gate; the ordinary Gin-Vue-Admin login and authorization remain enabled.
 
-The build removes the upstream `vite-auto-import-svg` dependency, whose
-registry package was unpublished, and uses a small local SVG symbol registry
-instead. This avoids fetching a removed dependency from a stale mirror.
+The build removes two upstream frontend build dependencies:
+`vite-auto-import-svg`, whose registry package was unpublished, and
+`vite-check-multiple-dom`, an obfuscated package that empties
+`dist/index.html` during `closeBundle` unless its companion plugin is present.
+A small local SVG symbol registry replaces the SVG sprite plugin.
 
 Configuration and database state are stored under `/data`. The first start
 creates the database, initializes the administrator and persists a random JWT
